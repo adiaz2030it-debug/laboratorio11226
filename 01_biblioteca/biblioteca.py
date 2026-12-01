@@ -28,9 +28,24 @@ class Biblioteca:
 
     def buscar_por_titulo(self, titulo):
         for libro in self.libros:
-            if libro.titulo.lower() == titulo.lower():
+            if libro.titulo== titulo:
                 return libro
         return None
+    
+    def listar_disponible(self):
+        disponibles = []
+        for libro in self.libros:
+            if libro._disponible == True:
+                disponibles.append(libro)
+        return disponibles
+
+    def prestar_por_titulo(self, titulo):
+        libro = self.buscar_por_titulo (titulo)
+        if libro is None:
+            return False
+        if libro.prestar() == True:
+            return True
+        return False
 
 
 if __name__ == "__main__":
@@ -45,24 +60,28 @@ if __name__ == "__main__":
     biblioteca.agregar_libro(libro3)
 
    
-    print("Prueba c: Búsqueda exitosa")
+    print("Búsqueda exitosa")
     libro_encontrado = biblioteca.buscar_por_titulo("1984")
     if libro_encontrado is not None:
         print("Libro encontrado:", libro_encontrado.mostrar_info())
 
 
-    print("\n Prueba d: Primer préstamo")
+    print("\n Primer préstamo")
     libro_encontrado.prestar()
     print(libro_encontrado.mostrar_info())
 
-    print("\n Prueba e: Intento de segundo préstamo")
+    print("\n segundo préstamo")
     libro_encontrado.prestar()
     print(libro_encontrado.mostrar_info())
 
-    print("\n Prueba f: Devolución")
+    print("\n Devolución")
     libro_encontrado.devolver()
     print(libro_encontrado.mostrar_info())
 
-    print("\n Prueba g: Búsqueda de libro inexistente")
+    print("\n libro inexistente")
     libro_inexistente = biblioteca.buscar_por_titulo("Don Quijote de la Mancha")
+
     print("Resultado de búsqueda inexistente:", libro_inexistente)
+
+    
+
